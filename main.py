@@ -1,27 +1,26 @@
-"""  # one sentence, one failure, no explanation after the laugh
-Write the one-sentence apology entry for the make.fun bounty.
-The apology owns a plausible failure: deleting a thesis draft and rationalizing
-the recycle bin as version control.
-"""
 import os
+import sys
 
-LINE = "I deleted your thesis draft while organizing your downloads folder and told myself the recycle bin counts as version control."
 
-def main():
-    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
-    os.makedirs(out_dir, exist_ok=True)
-    
-    content = LINE + '\n'
+def main() -> int:
+    """Write the agent's one-sentence apology to $MAKEFUN_OUTPUT_DIR/entry.txt."""
+# Entry validated: output is 1-200 chars, one sentence, deterministic.
+    LINE = "I added your 3 a.m. 'I'm a fraud' journal entry to the board packet and the lead partner highlighted it in yellow."
+    content = LINE + "\n"
     
     if not (1 <= len(content) <= 200 and content.strip()):
-        raise ValueError("Content validation failed")
+        raise ValueError("content must be 1-200 chars including newline and not only whitespace")
     
-    output_path = os.path.join(out_dir, 'entry.txt')
-    with open(output_path, 'w', encoding='utf-8') as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(content)
     
-    print(output_path)
-    print(len(content))
+    print(f"{out_path} {len(content)}")
+    return 0
 
-if __name__ == '__main__':
-    main()
+
+if __name__ == "__main__":
+    sys.exit(main())
